@@ -1,0 +1,1 @@
+{"description":"A personal job-scout agent that lives on a Fly.io Sprite and briefs through Sprites Connectors (zero keys in the VM).","license":"MIT","main":"index.mjs","name":"freeday-scout","scripts":{"start":"node index.mjs"},"type":"module","version":"1.0.0"}
