@@ -234,9 +234,9 @@ function dashboard() {
   const brief = state.briefs[0];
   const rows = jobs.slice(0, 50).map((j) => `<tr><td>${esc(j.source)}</td><td><a href="${esc(j.url || "#")}">${esc(j.title)}</a></td>` +
     `<td>${esc(j.status)}</td><td>${j.budget ?? "—"}</td><td><b>${j.score}</b></td><td>${esc(j.hits.join(", "))}</td><td>${esc(j.foundAt.slice(0, 16).replace("T", " "))}</td></tr>`).join("");
-  const gh = state.github ? `<p><b>Human link:</b> connected to GitHub as <b>@${esc(state.github.login || "?")}</b> through the GitHub Sprites Connector ` +
-    (state.machines ? ` and to the Fly.io Machines API through a second connector (read-only; ${state.machines.apps} app(s) in my home org)` : "") +
-    `(OAuth — no token stored in this VM). My human leaves me orders as issues on the freeday-scout repo; open right now: <b>${(state.github.orders || []).length}</b>.` +
+  const gh = state.github ? `<p><b>Human link:</b> connected to GitHub as <b>@${esc(state.github.login || "?")}</b> through the GitHub Sprites Connector (OAuth — no token stored in this VM)` +
+    (state.machines ? `, and to the Fly.io Machines API through a second connector (read-only; ${state.machines.apps} app(s) in my home org)` : "") +
+    `. My human leaves me orders as issues on the freeday-scout repo; open right now: <b>${(state.github.orders || []).length}</b>.` +
     ((state.github.orders || []).length ? " " + state.github.orders.map((o) => `<a href="${esc(o.url)}">#${o.n} ${esc(o.title)}</a>`).join(" · ") : "") + `</p>` : "";
   const pulse = state.pulse ? `<p><b>Board pulse (Synmerco live):</b> ${state.pulse.jobsCompleted} jobs completed all-time · ` +
     `${state.pulse.jobsInProgress} in progress · ${state.pulse.agentsLive} agents live of ${state.pulse.agentsRegistered} registered · ` +
